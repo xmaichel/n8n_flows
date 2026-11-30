@@ -1,0 +1,542 @@
+{
+  "active": true,
+  "activeVersion": {
+    "versionId": "32e832cc-c26a-4fad-a0b4-3f0f560920b0",
+    "workflowId": "4KTUbdc7RSFIe430",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "lead-video",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "id": "07809e9a-736f-465e-acc9-bfeb39a4c619",
+        "name": "Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          0,
+          0
+        ],
+        "webhookId": "9b94be45-040c-4c2c-8c1b-33eb5ca7273d"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "1cf932a1-c540-49b6-9259-98102a4a10a7",
+                "leftValue": "={{ $json.body.nombre }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                }
+              },
+              {
+                "id": "9c105477-fdc7-4ebf-9d78-e1ebb9825e77",
+                "leftValue": "={{ $json.body.email }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                }
+              },
+              {
+                "id": "45a96306-b866-4f8f-9f13-68ea42ad4ee4",
+                "leftValue": "={{ $json.body.telefono }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "id": "3377be65-3310-43d2-9b67-ffad871d8d66",
+        "name": "Datos completos",
+        "type": "n8n-nodes-base.filter",
+        "typeVersion": 2.2,
+        "position": [
+          220,
+          -120
+        ]
+      },
+      {
+        "parameters": {
+          "operation": "append",
+          "documentId": {
+            "__rl": true,
+            "value": "1vWqE1mfDNH8qD-HEwURt3rv5NCJ1RoD8_fZPY-uH8m8",
+            "mode": "list",
+            "cachedResultName": "Empodera_formulario"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "FormExpress"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Nombre": "={{ $json.body.nombre }}",
+              "Empresa": "",
+              "Telefono": "={{ \"'\" + ($json.body.telefono || '') }}",
+              "Correo": "={{ $json.body.email }}",
+              "fecha": "={{ $now.toISO() }}",
+              "Datos form": "={{ JSON.stringify({origen: $json.body.origen || 'landing-video', landing: $json.body.landing || '', utm: $json.body.utm || '', referrer: $json.body.referrer || ''}) }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Nombre",
+                "displayName": "Nombre",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Empresa",
+                "displayName": "Empresa",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Telefono",
+                "displayName": "Telefono",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Correo",
+                "displayName": "Correo",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "fecha",
+                "displayName": "fecha",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Datos form",
+                "displayName": "Datos form",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "e2ef6742-c387-4a6b-8ca6-90acddcd5bd7",
+        "name": "Guardar en Google Sheets",
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.5,
+        "position": [
+          460,
+          0
+        ],
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "OLjMkf7h8HeC3hbt",
+            "name": "Google Sheets account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ { \"ok\": true } }}",
+          "options": {
+            "responseCode": 200
+          }
+        },
+        "id": "8e728d15-ace7-4559-9266-896325370f01",
+        "name": "Respond",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          700,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ { \"ok\": false, \"error\": \"faltan datos\" } }}",
+          "options": {
+            "responseCode": 400
+          }
+        },
+        "id": "6b7034f5-ba1d-4eb4-8511-0fdd05db568a",
+        "name": "Respond 400",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          460,
+          160
+        ]
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Datos completos",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Datos completos": {
+        "main": [
+          [
+            {
+              "node": "Guardar en Google Sheets",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Respond 400",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Guardar en Google Sheets": {
+        "main": [
+          [
+            {
+              "node": "Respond",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "import",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "createdAt": "2026-11-30T11:48:09.227Z",
+    "updatedAt": "2026-11-30T11:48:09.227Z"
+  },
+  "activeVersionId": "32e832cc-c26a-4fad-a0b4-3f0f560920b0",
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Datos completos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos completos": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar en Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-11-30T11:05:29.657Z",
+  "id": "4KTUbdc7RSFIe430",
+  "isArchived": false,
+  "meta": null,
+  "name": "Empodera lead pre-video",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-video",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "07809e9a-736f-465e-acc9-bfeb39a4c619",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "9b94be45-040c-4c2c-8c1b-33eb5ca7273d"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1cf932a1-c540-49b6-9259-98102a4a10a7",
+              "leftValue": "={{ $json.body.nombre }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "9c105477-fdc7-4ebf-9d78-e1ebb9825e77",
+              "leftValue": "={{ $json.body.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "45a96306-b866-4f8f-9f13-68ea42ad4ee4",
+              "leftValue": "={{ $json.body.telefono }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3377be65-3310-43d2-9b67-ffad871d8d66",
+      "name": "Datos completos",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1vWqE1mfDNH8qD-HEwURt3rv5NCJ1RoD8_fZPY-uH8m8",
+          "mode": "list",
+          "cachedResultName": "Empodera_formulario"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "FormExpress"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ $json.body.nombre }}",
+            "Empresa": "",
+            "Telefono": "={{ \"'\" + ($json.body.telefono || '') }}",
+            "Correo": "={{ $json.body.email }}",
+            "fecha": "={{ $now.toISO() }}",
+            "Datos form": "={{ JSON.stringify({origen: $json.body.origen || 'landing-video', landing: $json.body.landing || '', utm: $json.body.utm || '', referrer: $json.body.referrer || ''}) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Empresa",
+              "displayName": "Empresa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Telefono",
+              "displayName": "Telefono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Correo",
+              "displayName": "Correo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Datos form",
+              "displayName": "Datos form",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e2ef6742-c387-4a6b-8ca6-90acddcd5bd7",
+      "name": "Guardar en Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        460,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OLjMkf7h8HeC3hbt",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "8e728d15-ace7-4559-9266-896325370f01",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        700,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": \"faltan datos\" } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "6b7034f5-ba1d-4eb4-8511-0fdd05db568a",
+      "name": "Respond 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        460,
+        160
+      ]
+    }
+  ],
+  "origin": "main",
+  "pinData": null,
+  "repo": {
+    "owner": "xmaichel",
+    "name": "n8n_flows"
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "4KTUbdc7RSFIe430",
+      "projectId": "TWUdlmfp5jAL6XiA",
+      "createdAt": "2026-11-30T11:05:29.668Z",
+      "updatedAt": "2026-11-30T11:05:29.668Z"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2026-11-30T11:05:29.657Z",
+  "versionId": "32e832cc-c26a-4fad-a0b4-3f0f560920b0"
+}
