@@ -98,7 +98,7 @@
               "Telefono": "={{ \"'\" + ($json.body.telefono || '') }}",
               "Correo": "={{ $json.body.email }}",
               "fecha": "={{ $now.toISO() }}",
-              "Datos form": "={{ JSON.stringify({origen: $json.body.origen || 'landing-video', landing: $json.body.landing || '', utm: $json.body.utm || '', referrer: $json.body.referrer || ''}) }}"
+              "Datos form": "={{ JSON.stringify({origen: $json.body.origen || 'landing-video', landing: $json.body.landing || '', pais: $json.body.pais || '', utm: $json.body.utm || '', referrer: $json.body.referrer || ''}) }}"
             },
             "matchingColumns": [],
             "schema": [
@@ -404,7 +404,7 @@
             "Telefono": "={{ \"'\" + ($json.body.telefono || '') }}",
             "Correo": "={{ $json.body.email }}",
             "fecha": "={{ $now.toISO() }}",
-            "Datos form": "={{ JSON.stringify({origen: $json.body.origen || 'landing-video', landing: $json.body.landing || '', utm: $json.body.utm || '', referrer: $json.body.referrer || ''}) }}"
+            "Datos form": "={{ JSON.stringify({origen: $json.body.origen || 'landing-video', landing: $json.body.landing || '', pais: $json.body.pais || '', utm: $json.body.utm || '', referrer: $json.body.referrer || ''}) }}"
           },
           "matchingColumns": [],
           "schema": [
