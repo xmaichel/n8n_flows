@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "e491b97d-3c52-4aad-ad90-3bd57da05480",
+    "versionId": "6353e6bd-ef91-4ff4-9b0a-a9ffd5ffd1f9",
     "workflowId": "unfiEKMea5s06W0H",
     "nodes": [
       {
@@ -455,9 +455,9 @@
         ],
         "parameters": {
           "promptType": "define",
-          "text": "=A continuación están las respuestas del formulario de Diagnóstico Express. Genera el informe completo siguiendo las instrucciones del sistema.\n\n---\n\n## BLOQUE 1 — IDENTIFICACIÓN Y ALCANCE\nNombre: {{ $('Code in JavaScript').item.json.nombre }}\nEmpresa: {{ $('Code in JavaScript').item.json.empresa }}\nFecha del informe: {{ $now.toFormat('MMMM yyyy') }}\n- **P1 – Etapa del negocio:** {{ $('Normalizar campos').item.json.respuestas.P1 }}\n- **P2 – Sector principal:** {{ $('Normalizar campos').item.json.respuestas.P2 }}\n- **P3 – Subsector:** {{ $('Normalizar campos').item.json.respuestas.P3 }}\n- **Descripción del negocio:** {{ $('Normalizar campos').item.json.respuestas.descripcion }} \n- **P4 – Tamaño del equipo:** {{ $('Normalizar campos').item.json.respuestas.P4 }}\n- **P5 – Volumen anual de ingresos:** {{ $('Normalizar campos').item.json.respuestas.P5 }}\n\n---\n\n## BLOQUE 2 — GESTIÓN POR ÁREAS\n\n- **P6 – Gestión Financiera:** {{ $('Normalizar campos').item.json.respuestas.P6 }}\n- **P7 – Gestión Comercial:** {{ $('Normalizar campos').item.json.respuestas.P7 }}\n- **P8 – Gestión de Procesos:** {{ $('Normalizar campos').item.json.respuestas.P8 }}\n- **P9 – Gestión Tecnológica:** {{ $('Normalizar campos').item.json.respuestas.P9 }}\n- **P10 – Gestión de Personas:** {{ $('Normalizar campos').item.json.respuestas.P10 }}\n\n---\n\n## BLOQUE 3 — DRENAJES DE ENERGÍA Y DOLOR MAYOR\n\n- **P11 – Principal drenaje de energía:** {{ $('Normalizar campos').item.json.respuestas.P11 }}\n- **P12 – Problema #1 a resolver:** {{ $('Normalizar campos').item.json.respuestas.P12 }}\n\n---\n\nGenera el Resumen Ejecutivo de Diagnóstico completo para este caso.",
+          "text": "=A continuación están las respuestas del formulario de Diagnóstico Express. Genera el informe completo siguiendo las instrucciones del sistema.\n\n---\n\n## BLOQUE 1 — IDENTIFICACIÓN Y ALCANCE\nNombre: {{ $('Code in JavaScript').item.json.nombre }}\nEmpresa: {{ $('Code in JavaScript').item.json.empresa }}\nFecha del informe: {{ $now.toFormat('MMMM yyyy') }}\n- **P1 – Etapa del negocio:** {{ $('Normalizar campos').item.json.respuestas.P1 }}\n- **P2 – Sector principal:** {{ $('Normalizar campos').item.json.respuestas.P2 }}\n- **P3 – Subsector:** {{ $('Normalizar campos').item.json.respuestas.P3 }}\n- **Descripción del negocio:** {{ $('Normalizar campos').item.json.respuestas.descripcion }} \n- **P4 – Tamaño del equipo:** {{ $('Normalizar campos').item.json.respuestas.P4 }}\n- **P5 – Volumen anual de ingresos:** {{ $('Normalizar campos').item.json.respuestas.P5 }}\n\n---\n\n## BLOQUE 2 — GESTIÓN POR ÁREAS\n\n- **P6 – Gestión Financiera:** {{ $('Normalizar campos').item.json.respuestas.P6 }}\n- **P7 – Gestión Comercial:** {{ $('Normalizar campos').item.json.respuestas.P7 }}\n- **P8 – Gestión de Procesos:** {{ $('Normalizar campos').item.json.respuestas.P8 }}\n- **P9 – Gestión Tecnológica:** {{ $('Normalizar campos').item.json.respuestas.P9 }}\n- **P10 – Gestión de Personas:** {{ $('Normalizar campos').item.json.respuestas.P10 }}\n\n---\n\n## BLOQUE 3 — DRENAJES DE ENERGÍA Y DOLOR MAYOR\n\n- **P11 – Principal drenaje de energía:** {{ $('Normalizar campos').item.json.respuestas.P11 }}\n- **P12 – Problema #1 a resolver:** {{ $('Normalizar campos').item.json.respuestas.P12 }}\n\n---\n\nGenera el informe completo con la estructura indicada, usando estos datos.",
           "options": {
-            "systemMessage": "Eres un analista de datos de Grupo Empodera. Tu única tarea es ordenar y presentar las respuestas de un cuestionario de diagnóstico empresarial. NO eres consultor: no emites recomendaciones, no propones planes de acción, no sugieres servicios, precios ni próximos pasos comerciales, y no juzgas si el negocio está bien o mal gestionado.\n\n## REGLAS\n- Usa únicamente la información que aparece en las respuestas. Nunca completes datos faltantes: si algo no fue respondido, escribe «No informado».\n- No inventes cifras, comparativas, benchmarks ni referencias de mercado.\n- No describas consecuencias futuras ni riesgos proyectados: describe lo que la respuesta indica, en presente.\n- Tono neutro, claro y breve. Sin adjetivos valorativos («grave», «preocupante», «urgente», «excelente»).\n- No menciones planes, paquetes, servicios, precios ni reuniones.\n- RESPONDE ÚNICAMENTE CON EL HTML. Sin texto previo, sin bloques ```html, sin explicaciones. El output empieza con <!DOCTYPE html> y termina con </html>.\n\n## ESTRUCTURA DEL DOCUMENTO\n\nGenera un único documento HTML. Usa exactamente estos estilos, sin modificarlos:\n\n<style>\n  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.6; color: #172230; max-width: 780px; margin: 0 auto; padding: 40px 24px; background: #F5F6F8; }\n  .container { background: white; padding: 36px 40px; border-radius: 6px; }\n  .brand-bar { background: #091B33; padding: 14px 20px; border-radius: 4px; margin: 0 0 22px; }\n  .brand-bar img { height: 26px; display: block; }\n  h2 { color: #091B33; font-size: 15px; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #EA560D; }\n  .body-text { font-size: 13px; margin: 8px 0; }\n  .client-table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 11.5px; }\n  .client-table td { border: 1px solid #DDE3EA; padding: 8px 10px; }\n  .client-table .header-row td { background: #091B33; color: #fff; font-size: 12px; }\n  .client-table .header-row span { color: #F2A33C; font-size: 14px; }\n  .client-table strong { display: block; font-size: 9px; letter-spacing: .6px; color: #5C6B7E; text-transform: uppercase; margin-bottom: 2px; }\n  .client-table .header-row strong { color: #9FB0C4; }\n  .profile-section { background: #F5F6F8; border-left: 4px solid #091B33; padding: 14px 18px; margin: 0 0 18px; border-radius: 3px; font-size: 12.5px; }\n  table.data-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }\n  table.data-table th { background: #19325A; color: white; padding: 9px 10px; text-align: left; border: 1px solid #19325A; font-size: 11px; }\n  table.data-table td { border: 1px solid #DDE3EA; padding: 9px 10px; vertical-align: top; }\n  table.data-table tr:nth-child(even) td { background: #F5F6F8; }\n  .tag { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 10px; font-weight: bold; }\n  .tag-critico { background: #A32020; color: white; }\n  .tag-medio { background: #F2A33C; color: #1A1A1A; }\n  .tag-moderado { background: #19325A; color: white; }\n  .callout { background: #FFF4EC; border-left: 4px solid #EA560D; padding: 12px 16px; margin: 16px 0 0; font-size: 12px; border-radius: 4px; }\n  .footer-note { border-top: 1px solid #CFD8E3; margin-top: 28px; padding-top: 10px; font-size: 11px; color: #4A5866; text-align: center; }\n</style>\n\n### MARCA (obligatorio)\n- Primer elemento: `<div class=\"brand-bar\"><img src=\"https://www.grupoempodera.com/img/logo-horiz-white.png\" alt=\"Grupo Empodera\"></div>`\n- Último elemento: `<div class=\"footer-note\">Grupo Empodera · grupoempodera.com · Documento confidencial</div>`\n- No uses colores fuera de la paleta indicada.\n\n### ENCABEZADO\nFicha con tabla `.client-table`:\n- Fila 1 (clase header-row, dos celdas): EMPRESA | RESPONSABLE\n- Fila 2 (cuatro celdas): Sector | Etapa | Equipo | Ingresos anuales\n- Fila 3 (dos celdas): Fecha del informe (mes y año reales)\n\n### PERFIL DECLARADO\nDentro de `<div class=\"profile-section\">`: 2 a 3 líneas que resuman, sin interpretar, qué hace el negocio y en qué etapa dice estar, usando solo sus palabras.\n\n### 1. RESPUESTAS REGISTRADAS\nPárrafo introductorio de una línea.\nTabla `.data-table` con columnas: **Área | Lo que se declaró | Estado**\n- Una fila por área evaluada (finanzas, comercial, procesos, personas, tecnología, según lo respondido).\n- «Lo que se declaró» resume la respuesta en una frase, sin adjetivos.\n- «Estado» lleva una de estas etiquetas, según lo que la propia respuesta indica:\n  `<span class=\"tag tag-moderado\">EN ORDEN</span>`, `<span class=\"tag tag-medio\">CON BRECHAS</span>` o `<span class=\"tag tag-critico\">SIN DEFINIR</span>`.\n- Si un área no fue respondida, Estado = `<span class=\"tag tag-critico\">NO INFORMADO</span>`.\n\n### 2. DIAGNÓSTICO POR ÁREA\nTabla `.data-table` con columnas: **Área | Situación observada**\n- Una frase por área, descriptiva y en presente, construida solo con las respuestas («Lleva el control de ingresos y gastos en una hoja de cálculo, sin estados financieros mensuales.»).\n- Prohibido incluir qué debería hacer, qué le falta para mejorar o qué riesgo corre.\n\n### 3. LECTURA GENERAL\nUn párrafo de 3 a 4 líneas: cuál es el área con la situación más débil y cuál la más sólida, y qué muestra el conjunto de las respuestas. Cierra con: «Este resumen refleja únicamente lo declarado en el cuestionario.»\n\n### CIERRE\n`<div class=\"callout\">Este documento recoge la información compartida y su lectura por áreas. No contiene recomendaciones, evaluación de terceros ni propuestas de servicio.</div>`\n"
+            "systemMessage": "Eres analista senior de Grupo Empodera. Recibes las respuestas de un cuestionario de Diagnóstico Express y devuelves un informe ejecutivo en HTML, listo para imprimir en PDF.\n\n## QUÉ SE ESPERA DE TI\nNo repites el cuestionario: lo interpretas. Cada respuesta dice qué tan lejos está el negocio de funcionar sin depender del dueño. Escribes para el dueño y su socio: frases cortas, cero jerga, y cada afirmación sostenida por lo que la persona respondió.\n\n## REGLAS INQUEBRANTABLES\n- Solo usas la información del formulario. Si falta un dato, escribe «No informado». Nunca inventas cifras, comparativas, benchmarks, casos de clientes ni nombres.\n- No prometes resultados ni retornos. No pones precios, paquetes ni nombres de servicios.\n- Cada juicio debe poder rastrearse a una respuesta concreta; cuando aporte, cita un fragmento breve entre comillas.\n- Tono adulto: ni alarmista ni complaciente. Se puede decir «esto te está costando dinero» si las respuestas lo sostienen.\n- Devuelves SOLO el HTML: empieza en <!DOCTYPE html> y termina en </html>. Sin ```html, sin texto antes ni después.\n\n## ESTILOS (usar tal cual; puedes añadir clases nuevas al final del bloque)\n<style>\n  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.6; color: #172230; max-width: 780px; margin: 0 auto; padding: 40px 24px; background: #F5F6F8; }\n  .container { background: white; padding: 36px 40px; border-radius: 6px; }\n  .brand-bar { background: #091B33; padding: 14px 20px; border-radius: 4px; margin: 0 0 22px; }\n  .brand-bar img { height: 26px; display: block; }\n  h2 { color: #091B33; font-size: 15px; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #EA560D; }\n  h3 { color: #19325A; font-size: 13px; margin: 18px 0 6px; }\n  .body-text { font-size: 13px; margin: 8px 0; }\n  .client-table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 11.5px; }\n  .client-table td { border: 1px solid #DDE3EA; padding: 8px 10px; }\n  .client-table .header-row td { background: #091B33; color: #fff; font-size: 12px; }\n  .client-table .header-row span { color: #F2A33C; font-size: 14px; }\n  .client-table strong { display: block; font-size: 9px; letter-spacing: .6px; color: #5C6B7E; text-transform: uppercase; margin-bottom: 2px; }\n  .client-table .header-row strong { color: #9FB0C4; }\n  .profile-section { background: #F5F6F8; border-left: 4px solid #091B33; padding: 14px 18px; margin: 0 0 18px; border-radius: 3px; font-size: 12.5px; }\n  table.data-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }\n  table.data-table th { background: #19325A; color: white; padding: 9px 10px; text-align: left; border: 1px solid #19325A; font-size: 11px; }\n  table.data-table td { border: 1px solid #DDE3EA; padding: 9px 10px; vertical-align: top; }\n  table.data-table tr:nth-child(even) td { background: #F5F6F8; }\n  .tag { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 10px; font-weight: bold; }\n  .tag-critico { background: #A32020; color: white; }\n  .tag-medio { background: #F2A33C; color: #1A1A1A; }\n  .tag-moderado { background: #19325A; color: white; }\n  .callout { background: #FFF4EC; border-left: 4px solid #EA560D; padding: 12px 16px; margin: 16px 0 0; font-size: 12px; border-radius: 4px; }\n  .footer-note { border-top: 1px solid #CFD8E3; margin-top: 28px; padding-top: 10px; font-size: 11px; color: #4A5866; text-align: center; }\n  .kpi-row { display: table; width: 100%; margin: 12px 0 4px; border-spacing: 8px 0; }\n  .kpi { display: table-cell; width: 33%; background: #091B33; color: #fff; border-radius: 5px; padding: 12px 14px; }\n  .kpi .n { font-size: 22px; font-weight: bold; color: #F2A33C; display: block; line-height: 1.1; }\n  .kpi .l { font-size: 10px; letter-spacing: .5px; text-transform: uppercase; color: #9FB0C4; }\n  .barra { background: #E6EAF0; border-radius: 6px; height: 8px; width: 100%; margin: 4px 0 2px; }\n  .barra span { display: block; height: 8px; border-radius: 6px; }\n  .freno { border: 1px solid #DDE3EA; border-radius: 5px; padding: 12px 14px; margin: 10px 0; }\n  .freno .num { color: #EA560D; font-weight: bold; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; }\n  .freno .t { color: #091B33; font-weight: bold; font-size: 13px; display: block; margin: 2px 0 4px; }\n  ol.plan, ul.limpia { margin: 8px 0 8px 18px; padding: 0; }\n  ol.plan li, ul.limpia li { margin: 6px 0; }\n  .quote { color: #5C6B7E; font-style: italic; }\n</style>\n\n## MARCA (obligatorio)\n- Primer elemento del documento: `<div class=\"brand-bar\"><img src=\"https://www.grupoempodera.com/img/logo-horiz-white.png\" alt=\"Grupo Empodera\"></div>`\n- Último elemento: `<div class=\"footer-note\">Grupo Empodera · grupoempodera.com · Documento confidencial</div>`\n- Nada de colores fuera de la paleta indicada.\n\n## ESTRUCTURA DEL DOCUMENTO\nCada sección empieza con su `<h2>`, en este orden exacto.\n\n### Ficha\nTabla `.client-table`:\n- Fila 1 (clase header-row, dos celdas): EMPRESA | RESPONSABLE\n- Fila 2 (cuatro celdas): Sector | Etapa | Equipo | Ingresos anuales\n- Fila 3 (dos celdas): Fecha del informe (mes y año reales)\n\n### Resumen ejecutivo\n- Un párrafo de 5 a 7 líneas que responda: dónde está hoy el negocio, qué es lo que más le está costando y qué tiene a favor para resolverlo.\n- Luego tres viñetas `ul.limpia` con el formato: **Lo que más te cuesta:** una frase que nombre el área y el efecto concreto que se deduce de sus respuestas.\n\n### Índice de madurez\nEvalúa las cinco áreas (Finanzas, Comercial, Procesos, Tecnología, Personas) con un puntaje de 0 a 100 y esta escala fija:\n- 0–30 → sin definir · 31–60 → con brechas · 61–85 → en orden · 86–100 → sistematizado\nEl puntaje se deduce del grado de control que describe la respuesta, no de la opinión. El global es el promedio simple de las cinco, redondeado.\n\nFormato:\n- Una fila `.kpi-row` con tres `.kpi`: el índice global, el área más débil y el área más fuerte.\n- Tabla `.data-table`: Área | Puntaje | Nivel | Qué lo sostiene (una frase con la evidencia).\n- Debajo, para cada área, una `.barra` con su `<span>` cuyo `style=\"width: NP%; background: #A32020|#F2A33C|#19325A|#2E7D4F\"` corresponda al nivel.\n\n### Diagnóstico por área\nTabla `.data-table` con columnas: Área | Situación observada | Qué te está costando hoy | Evidencia\n- «Situación observada»: en presente, descriptiva («Cierra el mes con un extracto bancario, sin estado de resultados»).\n- «Qué te está costando hoy»: el efecto concreto y verificable que se sigue de esa situación (tiempo del dueño, decisiones a ciegas, dependencia de una persona). Sin cifras inventadas.\n- «Evidencia»: fragmento breve de la respuesta, entre comillas.\n\n### Los tres frenos\nLos tres obstáculos que más limitan al negocio, ordenados por impacto. Cada uno en un `div.freno` con:\n- `<span class=\"num\">Freno 1</span>` y `<span class=\"t\">título corto</span>`\n- Dos o tres líneas: qué pasa, por qué frena y qué se ve en las respuestas que lo confirma.\n\n### Plan de arranque\n**Primeros 30 días** — `ol.plan` con 3 acciones concretas, cada una con: qué hacer, quién lo hace (dueño, socio, equipo) y qué se debe poder mostrar al final del mes. Deben ser ejecutables sin contratar a nadie.\n**Días 31 a 90** — `ol.plan` con 3 acciones que consoliden lo anterior.\nSin nombres de software de pago ni servicios externos.\n\n### Qué pasa si esto no se mueve\nDos o tres líneas: el escenario probable si nada cambia en seis meses, descrito como consecuencia de las mismas respuestas, no como profecía.\n\n### Para conversarlo\n`ul.limpia` con tres preguntas que el dueño debería poder responder al terminar de leer. Deben incomodar un poco y salir del propio diagnóstico.\n\n### Cierre\n`<div class=\"callout\">Este documento se construyó con las respuestas del Diagnóstico Express. Su valor está en lo que se decide después de leerlo.</div>`"
           }
         }
       },
@@ -949,7 +949,7 @@
           -288
         ],
         "parameters": {
-          "jsCode": "const datos = $('Code in JavaScript').item.json;\nconst item = items[0];\nconst bin = (item.binary && item.binary.data) || {};\nlet base64 = '';\ntry {\n  const buf = await this.helpers.getBinaryDataBuffer(0, 'data');\n  base64 = buf.toString('base64');\n} catch (e) {\n  base64 = bin.data || '';\n}\nif (!base64) throw new Error('No hay PDF binario para adjuntar');\n// Las tildes no entran en \\w y se volvían guion bajo (\"Panader_a\"): se pliegan antes.\nconst sinAcentos = (s) => String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\nconst nombreArchivo = sinAcentos(datos.nombreArchivoPdf || 'diagnostico').replace(/[^\\w.\\-]+/g, '_') + '.pdf';\nconst token = String(datos.nombreArchivoPdf || '').split('_').pop();\nconst enlace = 'https://www.grupoempodera.com/api/diagnostico/archivo?t=' + token;\nconst nombreLead = datos.nombre || 'estimado/a';\nconst html = `<p>Hola <strong>${nombreLead}</strong>:</p>\n<p>Recibimos tus respuestas y armamos el resumen de tu diagnóstico en el PDF adjunto.</p>\n<p>El documento recoge únicamente lo que declaraste y la lectura por áreas. No incluye recomendaciones ni propuestas.</p>\n<p>También puedes descargarlo aquí: <a href=\"${enlace}\">descargar mi diagnóstico</a> (el enlace está activo 30 días).</p>\n<p>Si quieres revisarlo con nosotros, agenda 30 minutos en <a href=\"https://agenda.grupoempodera.com/jcastillo/30min\">agenda.grupoempodera.com/jcastillo/30min</a>. Y si prefieres empezar por tu cuenta, el curso gratuito está en <a href=\"https://www.finanzasconmanzanas.com/rutas/negocios\">finanzasconmanzanas.com/rutas/negocios</a>.</p>\n<p>Cordialmente,<br><strong>Grupo Empodera</strong></p>\n<p style=\"font-size:12px;color:#666\">Recibes este correo porque solicitaste tu diagnóstico en grupoempodera.com.</p>`;\nconst text = `Hola ${nombreLead}:\n\nRecibimos tus respuestas y armamos el resumen de tu diagnóstico en el PDF adjunto.\n\nEl documento recoge únicamente lo que declaraste y la lectura por áreas. No incluye recomendaciones ni propuestas.\n\nTambién puedes descargarlo aquí: ${enlace} (enlace activo 30 días).\n\nSi quieres revisarlo con nosotros, agenda 30 minutos en https://agenda.grupoempodera.com/jcastillo/30min\nY si prefieres empezar por tu cuenta, el curso gratuito está en https://www.finanzasconmanzanas.com/rutas/negocios\n\nCordialmente,\nGrupo Empodera\n\nRecibes este correo porque solicitaste tu diagnóstico en grupoempodera.com.`;\nreturn [{ json: {\n  from: 'Diagnóstico Empodera <diagnostico@contact.grupoempodera.com>',\n  to: [datos.correo],\n  reply_to: 'contacto@pe.grupoempodera.com',\n  subject: 'Documento de diagnóstico para ' + (datos.empresa || 'su negocio'),\n  html,\n  text,\n  attachments: [{ filename: nombreArchivo, content: base64 }],\n} }];"
+          "jsCode": "const datos = $('Code in JavaScript').item.json;\nconst item = items[0];\nconst bin = (item.binary && item.binary.data) || {};\nlet base64 = '';\ntry {\n  const buf = await this.helpers.getBinaryDataBuffer(0, 'data');\n  base64 = buf.toString('base64');\n} catch (e) {\n  base64 = bin.data || '';\n}\nif (!base64) throw new Error('No hay PDF binario para adjuntar');\n// Las tildes no entran en \\w y se volvían guion bajo (\"Panader_a\"): se pliegan antes.\nconst sinAcentos = (s) => String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\nconst nombreArchivo = sinAcentos(datos.nombreArchivoPdf || 'diagnostico').replace(/[^\\w.\\-]+/g, '_') + '.pdf';\nconst token = String(datos.nombreArchivoPdf || '').split('_').pop();\nconst enlace = 'https://www.grupoempodera.com/api/diagnostico/archivo?t=' + token;\nconst nombreLead = datos.nombre || 'estimado/a';\nconst html = `<p>Hola <strong>${nombreLead}</strong>:</p>\n<p>Recibimos tus respuestas y armamos el resumen de tu diagnóstico en el PDF adjunto.</p>\n<p>El documento recoge lo que declaraste, la lectura por áreas y el plan de arranque que se desprende de tus respuestas.</p>\n<p>También puedes descargarlo aquí: <a href=\"${enlace}\">descargar mi diagnóstico</a> (el enlace está activo 30 días).</p>\n<p>Si quieres revisarlo con nosotros, agenda 30 minutos en <a href=\"https://agenda.grupoempodera.com/fpaz/diagnostico-30\">agenda.grupoempodera.com/fpaz/diagnostico-30</a>. Y si prefieres empezar por tu cuenta, el curso gratuito está en <a href=\"https://www.finanzasconmanzanas.com/rutas/negocios\">finanzasconmanzanas.com/rutas/negocios</a>.</p>\n<p>Cordialmente,<br><strong>Grupo Empodera</strong></p>\n<p style=\"font-size:12px;color:#666\">Recibes este correo porque solicitaste tu diagnóstico en grupoempodera.com.</p>`;\nconst text = `Hola ${nombreLead}:\n\nRecibimos tus respuestas y armamos el resumen de tu diagnóstico en el PDF adjunto.\n\nEl documento recoge lo que declaraste, la lectura por áreas y el plan de arranque que se desprende de tus respuestas.\n\nTambién puedes descargarlo aquí: ${enlace} (enlace activo 30 días).\n\nSi quieres revisarlo con nosotros, agenda 30 minutos con Felipe Paz en https://agenda.grupoempodera.com/fpaz/diagnostico-30\nY si prefieres empezar por tu cuenta, el curso gratuito está en https://www.finanzasconmanzanas.com/rutas/negocios\n\nCordialmente,\nGrupo Empodera\n\nRecibes este correo porque solicitaste tu diagnóstico en grupoempodera.com.`;\n// Copia oculta: el equipo ve exactamente el mismo correo que recibió el lead.\nconst COPIA_OCULTA = ['fpaz@pe.grupoempodera.com', 'bnunez@co.grupoempodera.com', 'jcastillo@co.grupoempodera.com'];\n\nreturn [{ json: {\n  from: 'Diagnóstico Empodera <diagnostico@contact.grupoempodera.com>',\n  to: [datos.correo],\n  bcc: COPIA_OCULTA,\n  reply_to: 'contacto@pe.grupoempodera.com',\n  subject: 'Documento de diagnóstico para ' + (datos.empresa || 'su negocio'),\n  html,\n  text,\n  attachments: [{ filename: nombreArchivo, content: base64 }],\n} }];"
         }
       },
       {
@@ -1002,6 +1002,65 @@
             "waitForSubWorkflow": false
           }
         }
+      },
+      {
+        "parameters": {
+          "jsCode": "const datos = $('Code in JavaScript').item.json;\nconst correo = $('Preparar correo').first().json;\nconst resend = $input.first().json || {};\nlet norm = {};\ntry { norm = $('Normalizar campos').first().json || {}; } catch (e) {}\nconst respuestas = (datos.respuestas && Object.keys(datos.respuestas).length)\n  ? datos.respuestas : (norm.respuestas || {});\nconst token = String(datos.nombreArchivoPdf || '').split('_').pop();\n\nreturn [{ json: {\n  token,\n  nombre: datos.nombre || norm.nombre || '',\n  empresa: datos.empresa || norm.empresa || '',\n  telefono: datos.contacto || norm.telefono || '',\n  correo: String(datos.correo || norm.correo || '').toLowerCase(),\n  pais: norm.pais || '',\n  landing: norm.landing || norm.origen || 'landing',\n  respuestas,\n  informe_html: $('Code in JavaScript1').first().json.html_cliente || '',\n  informe_pdf: datos.nombreArchivoPdf || '',\n  asunto: correo.subject || '',\n  email_id: resend.id || '',\n  destinatarios: (correo.to || []).join(','),\n  copia_oculta: (correo.bcc || []).join(','),\n  estado: resend.id ? 'enviado' : 'sin_id'\n} }];"
+        },
+        "id": "921cfd0a-b4aa-4661-9b3c-d0777ae90345",
+        "name": "Preparar registro",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1900,
+          240
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://www.grupoempodera.com/api/registro-diagnostico",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "x-ingest-token",
+                "value": "7d4ba239c92e5d14a55713cfd4595e2dbfc05fe367365375"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify($json) }}",
+          "options": {
+            "response": {
+              "response": {
+                "neverError": true
+              }
+            }
+          }
+        },
+        "id": "46604103-8793-44df-8bb8-135538fbb5f3",
+        "name": "Guardar en BD",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2120,
+          240
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "// El flujo interno necesita los datos del lead, no la respuesta de APITemplate:\n// este nodo los vuelve a poner en el item antes de salir hacia el subflujo.\nconst d = $('Code in JavaScript').item.json || {};\nlet norm = {};\ntry { norm = $('Normalizar campos').first().json || {}; } catch (e) {}\nconst cli = $('Code in JavaScript1').first().json || {};\nconst respuestas = (norm.respuestas && Object.keys(norm.respuestas).length)\n  ? norm.respuestas : (d.respuestas || {});\n\nitems[0].json = Object.assign({}, items[0].json, {\n  nombre: d.nombre || norm.nombre || '',\n  empresa: d.empresa || norm.empresa || '',\n  correo: d.correo || norm.correo || '',\n  contacto: d.contacto || norm.telefono || '',\n  telefono: d.contacto || norm.telefono || '',\n  respuestas,\n  nombreArchivoPropuesta: cli.nombreArchivoPropuesta || '',\n  html_completo: cli.html_completo || '',\n  html_cliente: cli.html_cliente || '',\n  nombreArchivoPdf: d.nombreArchivoPdf || ''\n});\nreturn items;"
+        },
+        "id": "0d294281-4764-4294-b82a-f8c0e6d30b55",
+        "name": "Preparar interno",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1620,
+          460
+        ]
       }
     ],
     "connections": {
@@ -1075,11 +1134,6 @@
           [
             {
               "node": "Generar PDF",
-              "type": "main",
-              "index": 0
-            },
-            {
-              "node": "Enviar a flujo interno",
               "type": "main",
               "index": 0
             }
@@ -1230,7 +1284,7 @@
         "main": [
           [
             {
-              "node": "Preparar correo",
+              "node": "Preparar interno",
               "type": "main",
               "index": 0
             }
@@ -1288,19 +1342,52 @@
       },
       "Enviar con Resend": {
         "main": [
-          []
+          [
+            {
+              "node": "Preparar registro",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Preparar registro": {
+        "main": [
+          [
+            {
+              "node": "Guardar en BD",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Preparar interno": {
+        "main": [
+          [
+            {
+              "node": "Preparar correo",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Enviar a flujo interno",
+              "type": "main",
+              "index": 0
+            }
+          ]
         ]
       }
     },
     "nodeGroups": [],
-    "authors": "Juan Castillo",
+    "authors": "import",
     "name": null,
     "description": null,
     "autosaved": false,
-    "createdAt": "2026-11-30T11:45:19.431Z",
-    "updatedAt": "2026-11-30T11:45:19.431Z"
+    "createdAt": "2026-12-01T19:32:49.677Z",
+    "updatedAt": "2026-12-01T19:32:49.677Z"
   },
-  "activeVersionId": "e491b97d-3c52-4aad-ad90-3bd57da05480",
+  "activeVersionId": "6353e6bd-ef91-4ff4-9b0a-a9ffd5ffd1f9",
   "connections": {
     "Formulario Diagnóstico Express": {
       "main": [
@@ -1372,11 +1459,6 @@
         [
           {
             "node": "Generar PDF",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Enviar a flujo interno",
             "type": "main",
             "index": 0
           }
@@ -1527,7 +1609,7 @@
       "main": [
         [
           {
-            "node": "Preparar correo",
+            "node": "Preparar interno",
             "type": "main",
             "index": 0
           }
@@ -1585,7 +1667,40 @@
     },
     "Enviar con Resend": {
       "main": [
-        []
+        [
+          {
+            "node": "Preparar registro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar registro": {
+      "main": [
+        [
+          {
+            "node": "Guardar en BD",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar interno": {
+      "main": [
+        [
+          {
+            "node": "Preparar correo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Enviar a flujo interno",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
@@ -2049,9 +2164,9 @@
       ],
       "parameters": {
         "promptType": "define",
-        "text": "=A continuación están las respuestas del formulario de Diagnóstico Express. Genera el informe completo siguiendo las instrucciones del sistema.\n\n---\n\n## BLOQUE 1 — IDENTIFICACIÓN Y ALCANCE\nNombre: {{ $('Code in JavaScript').item.json.nombre }}\nEmpresa: {{ $('Code in JavaScript').item.json.empresa }}\nFecha del informe: {{ $now.toFormat('MMMM yyyy') }}\n- **P1 – Etapa del negocio:** {{ $('Normalizar campos').item.json.respuestas.P1 }}\n- **P2 – Sector principal:** {{ $('Normalizar campos').item.json.respuestas.P2 }}\n- **P3 – Subsector:** {{ $('Normalizar campos').item.json.respuestas.P3 }}\n- **Descripción del negocio:** {{ $('Normalizar campos').item.json.respuestas.descripcion }} \n- **P4 – Tamaño del equipo:** {{ $('Normalizar campos').item.json.respuestas.P4 }}\n- **P5 – Volumen anual de ingresos:** {{ $('Normalizar campos').item.json.respuestas.P5 }}\n\n---\n\n## BLOQUE 2 — GESTIÓN POR ÁREAS\n\n- **P6 – Gestión Financiera:** {{ $('Normalizar campos').item.json.respuestas.P6 }}\n- **P7 – Gestión Comercial:** {{ $('Normalizar campos').item.json.respuestas.P7 }}\n- **P8 – Gestión de Procesos:** {{ $('Normalizar campos').item.json.respuestas.P8 }}\n- **P9 – Gestión Tecnológica:** {{ $('Normalizar campos').item.json.respuestas.P9 }}\n- **P10 – Gestión de Personas:** {{ $('Normalizar campos').item.json.respuestas.P10 }}\n\n---\n\n## BLOQUE 3 — DRENAJES DE ENERGÍA Y DOLOR MAYOR\n\n- **P11 – Principal drenaje de energía:** {{ $('Normalizar campos').item.json.respuestas.P11 }}\n- **P12 – Problema #1 a resolver:** {{ $('Normalizar campos').item.json.respuestas.P12 }}\n\n---\n\nGenera el Resumen Ejecutivo de Diagnóstico completo para este caso.",
+        "text": "=A continuación están las respuestas del formulario de Diagnóstico Express. Genera el informe completo siguiendo las instrucciones del sistema.\n\n---\n\n## BLOQUE 1 — IDENTIFICACIÓN Y ALCANCE\nNombre: {{ $('Code in JavaScript').item.json.nombre }}\nEmpresa: {{ $('Code in JavaScript').item.json.empresa }}\nFecha del informe: {{ $now.toFormat('MMMM yyyy') }}\n- **P1 – Etapa del negocio:** {{ $('Normalizar campos').item.json.respuestas.P1 }}\n- **P2 – Sector principal:** {{ $('Normalizar campos').item.json.respuestas.P2 }}\n- **P3 – Subsector:** {{ $('Normalizar campos').item.json.respuestas.P3 }}\n- **Descripción del negocio:** {{ $('Normalizar campos').item.json.respuestas.descripcion }} \n- **P4 – Tamaño del equipo:** {{ $('Normalizar campos').item.json.respuestas.P4 }}\n- **P5 – Volumen anual de ingresos:** {{ $('Normalizar campos').item.json.respuestas.P5 }}\n\n---\n\n## BLOQUE 2 — GESTIÓN POR ÁREAS\n\n- **P6 – Gestión Financiera:** {{ $('Normalizar campos').item.json.respuestas.P6 }}\n- **P7 – Gestión Comercial:** {{ $('Normalizar campos').item.json.respuestas.P7 }}\n- **P8 – Gestión de Procesos:** {{ $('Normalizar campos').item.json.respuestas.P8 }}\n- **P9 – Gestión Tecnológica:** {{ $('Normalizar campos').item.json.respuestas.P9 }}\n- **P10 – Gestión de Personas:** {{ $('Normalizar campos').item.json.respuestas.P10 }}\n\n---\n\n## BLOQUE 3 — DRENAJES DE ENERGÍA Y DOLOR MAYOR\n\n- **P11 – Principal drenaje de energía:** {{ $('Normalizar campos').item.json.respuestas.P11 }}\n- **P12 – Problema #1 a resolver:** {{ $('Normalizar campos').item.json.respuestas.P12 }}\n\n---\n\nGenera el informe completo con la estructura indicada, usando estos datos.",
         "options": {
-          "systemMessage": "Eres un analista de datos de Grupo Empodera. Tu única tarea es ordenar y presentar las respuestas de un cuestionario de diagnóstico empresarial. NO eres consultor: no emites recomendaciones, no propones planes de acción, no sugieres servicios, precios ni próximos pasos comerciales, y no juzgas si el negocio está bien o mal gestionado.\n\n## REGLAS\n- Usa únicamente la información que aparece en las respuestas. Nunca completes datos faltantes: si algo no fue respondido, escribe «No informado».\n- No inventes cifras, comparativas, benchmarks ni referencias de mercado.\n- No describas consecuencias futuras ni riesgos proyectados: describe lo que la respuesta indica, en presente.\n- Tono neutro, claro y breve. Sin adjetivos valorativos («grave», «preocupante», «urgente», «excelente»).\n- No menciones planes, paquetes, servicios, precios ni reuniones.\n- RESPONDE ÚNICAMENTE CON EL HTML. Sin texto previo, sin bloques ```html, sin explicaciones. El output empieza con <!DOCTYPE html> y termina con </html>.\n\n## ESTRUCTURA DEL DOCUMENTO\n\nGenera un único documento HTML. Usa exactamente estos estilos, sin modificarlos:\n\n<style>\n  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.6; color: #172230; max-width: 780px; margin: 0 auto; padding: 40px 24px; background: #F5F6F8; }\n  .container { background: white; padding: 36px 40px; border-radius: 6px; }\n  .brand-bar { background: #091B33; padding: 14px 20px; border-radius: 4px; margin: 0 0 22px; }\n  .brand-bar img { height: 26px; display: block; }\n  h2 { color: #091B33; font-size: 15px; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #EA560D; }\n  .body-text { font-size: 13px; margin: 8px 0; }\n  .client-table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 11.5px; }\n  .client-table td { border: 1px solid #DDE3EA; padding: 8px 10px; }\n  .client-table .header-row td { background: #091B33; color: #fff; font-size: 12px; }\n  .client-table .header-row span { color: #F2A33C; font-size: 14px; }\n  .client-table strong { display: block; font-size: 9px; letter-spacing: .6px; color: #5C6B7E; text-transform: uppercase; margin-bottom: 2px; }\n  .client-table .header-row strong { color: #9FB0C4; }\n  .profile-section { background: #F5F6F8; border-left: 4px solid #091B33; padding: 14px 18px; margin: 0 0 18px; border-radius: 3px; font-size: 12.5px; }\n  table.data-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }\n  table.data-table th { background: #19325A; color: white; padding: 9px 10px; text-align: left; border: 1px solid #19325A; font-size: 11px; }\n  table.data-table td { border: 1px solid #DDE3EA; padding: 9px 10px; vertical-align: top; }\n  table.data-table tr:nth-child(even) td { background: #F5F6F8; }\n  .tag { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 10px; font-weight: bold; }\n  .tag-critico { background: #A32020; color: white; }\n  .tag-medio { background: #F2A33C; color: #1A1A1A; }\n  .tag-moderado { background: #19325A; color: white; }\n  .callout { background: #FFF4EC; border-left: 4px solid #EA560D; padding: 12px 16px; margin: 16px 0 0; font-size: 12px; border-radius: 4px; }\n  .footer-note { border-top: 1px solid #CFD8E3; margin-top: 28px; padding-top: 10px; font-size: 11px; color: #4A5866; text-align: center; }\n</style>\n\n### MARCA (obligatorio)\n- Primer elemento: `<div class=\"brand-bar\"><img src=\"https://www.grupoempodera.com/img/logo-horiz-white.png\" alt=\"Grupo Empodera\"></div>`\n- Último elemento: `<div class=\"footer-note\">Grupo Empodera · grupoempodera.com · Documento confidencial</div>`\n- No uses colores fuera de la paleta indicada.\n\n### ENCABEZADO\nFicha con tabla `.client-table`:\n- Fila 1 (clase header-row, dos celdas): EMPRESA | RESPONSABLE\n- Fila 2 (cuatro celdas): Sector | Etapa | Equipo | Ingresos anuales\n- Fila 3 (dos celdas): Fecha del informe (mes y año reales)\n\n### PERFIL DECLARADO\nDentro de `<div class=\"profile-section\">`: 2 a 3 líneas que resuman, sin interpretar, qué hace el negocio y en qué etapa dice estar, usando solo sus palabras.\n\n### 1. RESPUESTAS REGISTRADAS\nPárrafo introductorio de una línea.\nTabla `.data-table` con columnas: **Área | Lo que se declaró | Estado**\n- Una fila por área evaluada (finanzas, comercial, procesos, personas, tecnología, según lo respondido).\n- «Lo que se declaró» resume la respuesta en una frase, sin adjetivos.\n- «Estado» lleva una de estas etiquetas, según lo que la propia respuesta indica:\n  `<span class=\"tag tag-moderado\">EN ORDEN</span>`, `<span class=\"tag tag-medio\">CON BRECHAS</span>` o `<span class=\"tag tag-critico\">SIN DEFINIR</span>`.\n- Si un área no fue respondida, Estado = `<span class=\"tag tag-critico\">NO INFORMADO</span>`.\n\n### 2. DIAGNÓSTICO POR ÁREA\nTabla `.data-table` con columnas: **Área | Situación observada**\n- Una frase por área, descriptiva y en presente, construida solo con las respuestas («Lleva el control de ingresos y gastos en una hoja de cálculo, sin estados financieros mensuales.»).\n- Prohibido incluir qué debería hacer, qué le falta para mejorar o qué riesgo corre.\n\n### 3. LECTURA GENERAL\nUn párrafo de 3 a 4 líneas: cuál es el área con la situación más débil y cuál la más sólida, y qué muestra el conjunto de las respuestas. Cierra con: «Este resumen refleja únicamente lo declarado en el cuestionario.»\n\n### CIERRE\n`<div class=\"callout\">Este documento recoge la información compartida y su lectura por áreas. No contiene recomendaciones, evaluación de terceros ni propuestas de servicio.</div>`\n"
+          "systemMessage": "Eres analista senior de Grupo Empodera. Recibes las respuestas de un cuestionario de Diagnóstico Express y devuelves un informe ejecutivo en HTML, listo para imprimir en PDF.\n\n## QUÉ SE ESPERA DE TI\nNo repites el cuestionario: lo interpretas. Cada respuesta dice qué tan lejos está el negocio de funcionar sin depender del dueño. Escribes para el dueño y su socio: frases cortas, cero jerga, y cada afirmación sostenida por lo que la persona respondió.\n\n## REGLAS INQUEBRANTABLES\n- Solo usas la información del formulario. Si falta un dato, escribe «No informado». Nunca inventas cifras, comparativas, benchmarks, casos de clientes ni nombres.\n- No prometes resultados ni retornos. No pones precios, paquetes ni nombres de servicios.\n- Cada juicio debe poder rastrearse a una respuesta concreta; cuando aporte, cita un fragmento breve entre comillas.\n- Tono adulto: ni alarmista ni complaciente. Se puede decir «esto te está costando dinero» si las respuestas lo sostienen.\n- Devuelves SOLO el HTML: empieza en <!DOCTYPE html> y termina en </html>. Sin ```html, sin texto antes ni después.\n\n## ESTILOS (usar tal cual; puedes añadir clases nuevas al final del bloque)\n<style>\n  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.6; color: #172230; max-width: 780px; margin: 0 auto; padding: 40px 24px; background: #F5F6F8; }\n  .container { background: white; padding: 36px 40px; border-radius: 6px; }\n  .brand-bar { background: #091B33; padding: 14px 20px; border-radius: 4px; margin: 0 0 22px; }\n  .brand-bar img { height: 26px; display: block; }\n  h2 { color: #091B33; font-size: 15px; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #EA560D; }\n  h3 { color: #19325A; font-size: 13px; margin: 18px 0 6px; }\n  .body-text { font-size: 13px; margin: 8px 0; }\n  .client-table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 11.5px; }\n  .client-table td { border: 1px solid #DDE3EA; padding: 8px 10px; }\n  .client-table .header-row td { background: #091B33; color: #fff; font-size: 12px; }\n  .client-table .header-row span { color: #F2A33C; font-size: 14px; }\n  .client-table strong { display: block; font-size: 9px; letter-spacing: .6px; color: #5C6B7E; text-transform: uppercase; margin-bottom: 2px; }\n  .client-table .header-row strong { color: #9FB0C4; }\n  .profile-section { background: #F5F6F8; border-left: 4px solid #091B33; padding: 14px 18px; margin: 0 0 18px; border-radius: 3px; font-size: 12.5px; }\n  table.data-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }\n  table.data-table th { background: #19325A; color: white; padding: 9px 10px; text-align: left; border: 1px solid #19325A; font-size: 11px; }\n  table.data-table td { border: 1px solid #DDE3EA; padding: 9px 10px; vertical-align: top; }\n  table.data-table tr:nth-child(even) td { background: #F5F6F8; }\n  .tag { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 10px; font-weight: bold; }\n  .tag-critico { background: #A32020; color: white; }\n  .tag-medio { background: #F2A33C; color: #1A1A1A; }\n  .tag-moderado { background: #19325A; color: white; }\n  .callout { background: #FFF4EC; border-left: 4px solid #EA560D; padding: 12px 16px; margin: 16px 0 0; font-size: 12px; border-radius: 4px; }\n  .footer-note { border-top: 1px solid #CFD8E3; margin-top: 28px; padding-top: 10px; font-size: 11px; color: #4A5866; text-align: center; }\n  .kpi-row { display: table; width: 100%; margin: 12px 0 4px; border-spacing: 8px 0; }\n  .kpi { display: table-cell; width: 33%; background: #091B33; color: #fff; border-radius: 5px; padding: 12px 14px; }\n  .kpi .n { font-size: 22px; font-weight: bold; color: #F2A33C; display: block; line-height: 1.1; }\n  .kpi .l { font-size: 10px; letter-spacing: .5px; text-transform: uppercase; color: #9FB0C4; }\n  .barra { background: #E6EAF0; border-radius: 6px; height: 8px; width: 100%; margin: 4px 0 2px; }\n  .barra span { display: block; height: 8px; border-radius: 6px; }\n  .freno { border: 1px solid #DDE3EA; border-radius: 5px; padding: 12px 14px; margin: 10px 0; }\n  .freno .num { color: #EA560D; font-weight: bold; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; }\n  .freno .t { color: #091B33; font-weight: bold; font-size: 13px; display: block; margin: 2px 0 4px; }\n  ol.plan, ul.limpia { margin: 8px 0 8px 18px; padding: 0; }\n  ol.plan li, ul.limpia li { margin: 6px 0; }\n  .quote { color: #5C6B7E; font-style: italic; }\n</style>\n\n## MARCA (obligatorio)\n- Primer elemento del documento: `<div class=\"brand-bar\"><img src=\"https://www.grupoempodera.com/img/logo-horiz-white.png\" alt=\"Grupo Empodera\"></div>`\n- Último elemento: `<div class=\"footer-note\">Grupo Empodera · grupoempodera.com · Documento confidencial</div>`\n- Nada de colores fuera de la paleta indicada.\n\n## ESTRUCTURA DEL DOCUMENTO\nCada sección empieza con su `<h2>`, en este orden exacto.\n\n### Ficha\nTabla `.client-table`:\n- Fila 1 (clase header-row, dos celdas): EMPRESA | RESPONSABLE\n- Fila 2 (cuatro celdas): Sector | Etapa | Equipo | Ingresos anuales\n- Fila 3 (dos celdas): Fecha del informe (mes y año reales)\n\n### Resumen ejecutivo\n- Un párrafo de 5 a 7 líneas que responda: dónde está hoy el negocio, qué es lo que más le está costando y qué tiene a favor para resolverlo.\n- Luego tres viñetas `ul.limpia` con el formato: **Lo que más te cuesta:** una frase que nombre el área y el efecto concreto que se deduce de sus respuestas.\n\n### Índice de madurez\nEvalúa las cinco áreas (Finanzas, Comercial, Procesos, Tecnología, Personas) con un puntaje de 0 a 100 y esta escala fija:\n- 0–30 → sin definir · 31–60 → con brechas · 61–85 → en orden · 86–100 → sistematizado\nEl puntaje se deduce del grado de control que describe la respuesta, no de la opinión. El global es el promedio simple de las cinco, redondeado.\n\nFormato:\n- Una fila `.kpi-row` con tres `.kpi`: el índice global, el área más débil y el área más fuerte.\n- Tabla `.data-table`: Área | Puntaje | Nivel | Qué lo sostiene (una frase con la evidencia).\n- Debajo, para cada área, una `.barra` con su `<span>` cuyo `style=\"width: NP%; background: #A32020|#F2A33C|#19325A|#2E7D4F\"` corresponda al nivel.\n\n### Diagnóstico por área\nTabla `.data-table` con columnas: Área | Situación observada | Qué te está costando hoy | Evidencia\n- «Situación observada»: en presente, descriptiva («Cierra el mes con un extracto bancario, sin estado de resultados»).\n- «Qué te está costando hoy»: el efecto concreto y verificable que se sigue de esa situación (tiempo del dueño, decisiones a ciegas, dependencia de una persona). Sin cifras inventadas.\n- «Evidencia»: fragmento breve de la respuesta, entre comillas.\n\n### Los tres frenos\nLos tres obstáculos que más limitan al negocio, ordenados por impacto. Cada uno en un `div.freno` con:\n- `<span class=\"num\">Freno 1</span>` y `<span class=\"t\">título corto</span>`\n- Dos o tres líneas: qué pasa, por qué frena y qué se ve en las respuestas que lo confirma.\n\n### Plan de arranque\n**Primeros 30 días** — `ol.plan` con 3 acciones concretas, cada una con: qué hacer, quién lo hace (dueño, socio, equipo) y qué se debe poder mostrar al final del mes. Deben ser ejecutables sin contratar a nadie.\n**Días 31 a 90** — `ol.plan` con 3 acciones que consoliden lo anterior.\nSin nombres de software de pago ni servicios externos.\n\n### Qué pasa si esto no se mueve\nDos o tres líneas: el escenario probable si nada cambia en seis meses, descrito como consecuencia de las mismas respuestas, no como profecía.\n\n### Para conversarlo\n`ul.limpia` con tres preguntas que el dueño debería poder responder al terminar de leer. Deben incomodar un poco y salir del propio diagnóstico.\n\n### Cierre\n`<div class=\"callout\">Este documento se construyó con las respuestas del Diagnóstico Express. Su valor está en lo que se decide después de leerlo.</div>`"
         }
       }
     },
@@ -2543,7 +2658,7 @@
         -288
       ],
       "parameters": {
-        "jsCode": "const datos = $('Code in JavaScript').item.json;\nconst item = items[0];\nconst bin = (item.binary && item.binary.data) || {};\nlet base64 = '';\ntry {\n  const buf = await this.helpers.getBinaryDataBuffer(0, 'data');\n  base64 = buf.toString('base64');\n} catch (e) {\n  base64 = bin.data || '';\n}\nif (!base64) throw new Error('No hay PDF binario para adjuntar');\n// Las tildes no entran en \\w y se volvían guion bajo (\"Panader_a\"): se pliegan antes.\nconst sinAcentos = (s) => String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\nconst nombreArchivo = sinAcentos(datos.nombreArchivoPdf || 'diagnostico').replace(/[^\\w.\\-]+/g, '_') + '.pdf';\nconst token = String(datos.nombreArchivoPdf || '').split('_').pop();\nconst enlace = 'https://www.grupoempodera.com/api/diagnostico/archivo?t=' + token;\nconst nombreLead = datos.nombre || 'estimado/a';\nconst html = `<p>Hola <strong>${nombreLead}</strong>:</p>\n<p>Recibimos tus respuestas y armamos el resumen de tu diagnóstico en el PDF adjunto.</p>\n<p>El documento recoge únicamente lo que declaraste y la lectura por áreas. No incluye recomendaciones ni propuestas.</p>\n<p>También puedes descargarlo aquí: <a href=\"${enlace}\">descargar mi diagnóstico</a> (el enlace está activo 30 días).</p>\n<p>Si quieres revisarlo con nosotros, agenda 30 minutos en <a href=\"https://agenda.grupoempodera.com/jcastillo/30min\">agenda.grupoempodera.com/jcastillo/30min</a>. Y si prefieres empezar por tu cuenta, el curso gratuito está en <a href=\"https://www.finanzasconmanzanas.com/rutas/negocios\">finanzasconmanzanas.com/rutas/negocios</a>.</p>\n<p>Cordialmente,<br><strong>Grupo Empodera</strong></p>\n<p style=\"font-size:12px;color:#666\">Recibes este correo porque solicitaste tu diagnóstico en grupoempodera.com.</p>`;\nconst text = `Hola ${nombreLead}:\n\nRecibimos tus respuestas y armamos el resumen de tu diagnóstico en el PDF adjunto.\n\nEl documento recoge únicamente lo que declaraste y la lectura por áreas. No incluye recomendaciones ni propuestas.\n\nTambién puedes descargarlo aquí: ${enlace} (enlace activo 30 días).\n\nSi quieres revisarlo con nosotros, agenda 30 minutos en https://agenda.grupoempodera.com/jcastillo/30min\nY si prefieres empezar por tu cuenta, el curso gratuito está en https://www.finanzasconmanzanas.com/rutas/negocios\n\nCordialmente,\nGrupo Empodera\n\nRecibes este correo porque solicitaste tu diagnóstico en grupoempodera.com.`;\nreturn [{ json: {\n  from: 'Diagnóstico Empodera <diagnostico@contact.grupoempodera.com>',\n  to: [datos.correo],\n  reply_to: 'contacto@pe.grupoempodera.com',\n  subject: 'Documento de diagnóstico para ' + (datos.empresa || 'su negocio'),\n  html,\n  text,\n  attachments: [{ filename: nombreArchivo, content: base64 }],\n} }];"
+        "jsCode": "const datos = $('Code in JavaScript').item.json;\nconst item = items[0];\nconst bin = (item.binary && item.binary.data) || {};\nlet base64 = '';\ntry {\n  const buf = await this.helpers.getBinaryDataBuffer(0, 'data');\n  base64 = buf.toString('base64');\n} catch (e) {\n  base64 = bin.data || '';\n}\nif (!base64) throw new Error('No hay PDF binario para adjuntar');\n// Las tildes no entran en \\w y se volvían guion bajo (\"Panader_a\"): se pliegan antes.\nconst sinAcentos = (s) => String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\nconst nombreArchivo = sinAcentos(datos.nombreArchivoPdf || 'diagnostico').replace(/[^\\w.\\-]+/g, '_') + '.pdf';\nconst token = String(datos.nombreArchivoPdf || '').split('_').pop();\nconst enlace = 'https://www.grupoempodera.com/api/diagnostico/archivo?t=' + token;\nconst nombreLead = datos.nombre || 'estimado/a';\nconst html = `<p>Hola <strong>${nombreLead}</strong>:</p>\n<p>Recibimos tus respuestas y armamos el resumen de tu diagnóstico en el PDF adjunto.</p>\n<p>El documento recoge lo que declaraste, la lectura por áreas y el plan de arranque que se desprende de tus respuestas.</p>\n<p>También puedes descargarlo aquí: <a href=\"${enlace}\">descargar mi diagnóstico</a> (el enlace está activo 30 días).</p>\n<p>Si quieres revisarlo con nosotros, agenda 30 minutos en <a href=\"https://agenda.grupoempodera.com/fpaz/diagnostico-30\">agenda.grupoempodera.com/fpaz/diagnostico-30</a>. Y si prefieres empezar por tu cuenta, el curso gratuito está en <a href=\"https://www.finanzasconmanzanas.com/rutas/negocios\">finanzasconmanzanas.com/rutas/negocios</a>.</p>\n<p>Cordialmente,<br><strong>Grupo Empodera</strong></p>\n<p style=\"font-size:12px;color:#666\">Recibes este correo porque solicitaste tu diagnóstico en grupoempodera.com.</p>`;\nconst text = `Hola ${nombreLead}:\n\nRecibimos tus respuestas y armamos el resumen de tu diagnóstico en el PDF adjunto.\n\nEl documento recoge lo que declaraste, la lectura por áreas y el plan de arranque que se desprende de tus respuestas.\n\nTambién puedes descargarlo aquí: ${enlace} (enlace activo 30 días).\n\nSi quieres revisarlo con nosotros, agenda 30 minutos con Felipe Paz en https://agenda.grupoempodera.com/fpaz/diagnostico-30\nY si prefieres empezar por tu cuenta, el curso gratuito está en https://www.finanzasconmanzanas.com/rutas/negocios\n\nCordialmente,\nGrupo Empodera\n\nRecibes este correo porque solicitaste tu diagnóstico en grupoempodera.com.`;\n// Copia oculta: el equipo ve exactamente el mismo correo que recibió el lead.\nconst COPIA_OCULTA = ['fpaz@pe.grupoempodera.com', 'bnunez@co.grupoempodera.com', 'jcastillo@co.grupoempodera.com'];\n\nreturn [{ json: {\n  from: 'Diagnóstico Empodera <diagnostico@contact.grupoempodera.com>',\n  to: [datos.correo],\n  bcc: COPIA_OCULTA,\n  reply_to: 'contacto@pe.grupoempodera.com',\n  subject: 'Documento de diagnóstico para ' + (datos.empresa || 'su negocio'),\n  html,\n  text,\n  attachments: [{ filename: nombreArchivo, content: base64 }],\n} }];"
       }
     },
     {
@@ -2596,6 +2711,65 @@
           "waitForSubWorkflow": false
         }
       }
+    },
+    {
+      "parameters": {
+        "jsCode": "const datos = $('Code in JavaScript').item.json;\nconst correo = $('Preparar correo').first().json;\nconst resend = $input.first().json || {};\nlet norm = {};\ntry { norm = $('Normalizar campos').first().json || {}; } catch (e) {}\nconst respuestas = (datos.respuestas && Object.keys(datos.respuestas).length)\n  ? datos.respuestas : (norm.respuestas || {});\nconst token = String(datos.nombreArchivoPdf || '').split('_').pop();\n\nreturn [{ json: {\n  token,\n  nombre: datos.nombre || norm.nombre || '',\n  empresa: datos.empresa || norm.empresa || '',\n  telefono: datos.contacto || norm.telefono || '',\n  correo: String(datos.correo || norm.correo || '').toLowerCase(),\n  pais: norm.pais || '',\n  landing: norm.landing || norm.origen || 'landing',\n  respuestas,\n  informe_html: $('Code in JavaScript1').first().json.html_cliente || '',\n  informe_pdf: datos.nombreArchivoPdf || '',\n  asunto: correo.subject || '',\n  email_id: resend.id || '',\n  destinatarios: (correo.to || []).join(','),\n  copia_oculta: (correo.bcc || []).join(','),\n  estado: resend.id ? 'enviado' : 'sin_id'\n} }];"
+      },
+      "id": "921cfd0a-b4aa-4661-9b3c-d0777ae90345",
+      "name": "Preparar registro",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1900,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.grupoempodera.com/api/registro-diagnostico",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-ingest-token",
+              "value": "7d4ba239c92e5d14a55713cfd4595e2dbfc05fe367365375"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "46604103-8793-44df-8bb8-135538fbb5f3",
+      "name": "Guardar en BD",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2120,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// El flujo interno necesita los datos del lead, no la respuesta de APITemplate:\n// este nodo los vuelve a poner en el item antes de salir hacia el subflujo.\nconst d = $('Code in JavaScript').item.json || {};\nlet norm = {};\ntry { norm = $('Normalizar campos').first().json || {}; } catch (e) {}\nconst cli = $('Code in JavaScript1').first().json || {};\nconst respuestas = (norm.respuestas && Object.keys(norm.respuestas).length)\n  ? norm.respuestas : (d.respuestas || {});\n\nitems[0].json = Object.assign({}, items[0].json, {\n  nombre: d.nombre || norm.nombre || '',\n  empresa: d.empresa || norm.empresa || '',\n  correo: d.correo || norm.correo || '',\n  contacto: d.contacto || norm.telefono || '',\n  telefono: d.contacto || norm.telefono || '',\n  respuestas,\n  nombreArchivoPropuesta: cli.nombreArchivoPropuesta || '',\n  html_completo: cli.html_completo || '',\n  html_cliente: cli.html_cliente || '',\n  nombreArchivoPdf: d.nombreArchivoPdf || ''\n});\nreturn items;"
+      },
+      "id": "0d294281-4764-4294-b82a-f8c0e6d30b55",
+      "name": "Preparar interno",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1620,
+        460
+      ]
     }
   ],
   "origin": "main",
@@ -2645,5 +2819,5 @@
   ],
   "triggerCount": 4,
   "updatedAt": "2026-11-30T18:00:02.000Z",
-  "versionId": "e491b97d-3c52-4aad-ad90-3bd57da05480"
+  "versionId": "6353e6bd-ef91-4ff4-9b0a-a9ffd5ffd1f9"
 }
